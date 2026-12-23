@@ -20,11 +20,11 @@
 
 ## 测试构建下载（未公证，仅 Apple Silicon）
 
-> **这不是 Developer ID 签名或 Apple 公证过的正式安装包。** 当前提供的是 ad-hoc 临时签名的 macOS **arm64** 测试包，不包含 Intel 版本。macOS 可能拦截首次启动；它只适合愿意在核对文件后自行处理 Gatekeeper 的测试者。面向普通用户正式分发仍需 Developer ID 签名、公证与相应的架构构建。
+> **这不是 Developer ID 签名或 Apple 公证过的正式安装包。** 当前提供的是 ad-hoc 临时签名的 macOS **arm64** 测试包，不包含 Intel 版本，内含现代分层图标资源。macOS 可能拦截首次启动；它只适合愿意在核对文件后自行处理 Gatekeeper 的测试者。面向普通用户正式分发仍需 Developer ID 签名、公证与相应的架构构建。
 
 - 发布说明：[v0.1.19-adhoc-test.1 · 未公证测试包](https://github.com/wancongLab/trackbox/releases/tag/v0.1.19-adhoc-test.1)
-- 下载：[Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg](https://github.com/wancongLab/trackbox/releases/download/v0.1.19-adhoc-test.1/Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg)（4,401,645 字节 / 约 4.20 MiB）与 [SHA-256 校验文件](https://github.com/wancongLab/trackbox/releases/download/v0.1.19-adhoc-test.1/Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256)
-- SHA-256：`e9bf1c48607833794de98adfaeb08994215c4339f2912a7523cf672cc30ac543`
+- 下载：[Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg](https://github.com/wancongLab/trackbox/releases/download/v0.1.19-adhoc-test.1/Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg)（5,102,926 字节 / 约 4.87 MiB）与 [SHA-256 校验文件](https://github.com/wancongLab/trackbox/releases/download/v0.1.19-adhoc-test.1/Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256)
+- SHA-256：`3966bfebb57549d70a088e8b789424834caa4495a9982a7c3dbc9b95229ef536`
 
 下载后先校验，再决定是否安装：
 
@@ -35,7 +35,7 @@ shasum -a 256 -c Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256
 
 校验通过后，双击 DMG 将 Trackbox 拖入「应用程序」。若首次启动被拦截，可到「系统设置 → 隐私与安全性 → 安全性」点击「仍要打开」并按提示确认；仅在你已核对哈希且信任来源时，才参考 DMG 内附的测试说明处理这一个应用（`xattr -dr com.apple.quarantine /Applications/Trackbox.app`），不要全局关闭 Gatekeeper。
 
-该测试包来自本仓库 v0.1.19 源码，在 Apple Silicon Mac 上完成了编译、打包、签名与 DMG 挂载检查；**尚未完成真机交互回归、Intel 构建或广泛兼容性验证**。包内不含任何曲库数据、Cookie 或 Netease_url 服务。源码运行与自行构建见下文。
+该测试包来自本仓库 v0.1.19 源码，在 Apple Silicon Mac 上完成了编译、打包、签名与 DMG 挂载检查；**尚未完成真机交互回归、Intel 构建或广泛兼容性验证**。包内不含任何曲库数据、Cookie 或 Netease_url 服务。图标渲染已在构建机的 macOS `NSWorkspace` 中核对为原生暖红圆角图标，未再套用旧式白色玻璃底托。源码运行与自行构建见下文。
 
 ## 功能总览
 

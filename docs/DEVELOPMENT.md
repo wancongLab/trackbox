@@ -143,14 +143,21 @@ DMG 使用 `hdiutil create -format UDZO -fs HFS+` 从 staging 目录生成，内
 
 `public/trackbox-logo.png` 与 `public/trackbox-logo@2x.png` 是界面与文档使用的 Logo；`src-tauri/icons/` 是随应用打包的图标。它们均已提交，正常运行或构建不依赖生成脚本。
 
-如需重新生成 1024×1024 的暖纸磁带主图标（可选）：
+`src-tauri/icons/` 同时包含两套图标资源：
+
+- `32x32.png`、`128x128.png`、`128x128@2x.png`、`icon-1024.png`、`icon.icns`、`icon.ico` 等传统栅格 / ICNS 资源，供旧系统或其它平台使用。
+- macOS 26 及更新系统使用的分层图标：源文件在 `src-tauri/icons/AppIcon.icon/`（`icon.json` + `Assets/cassette.png`），预编译结果为 `src-tauri/icons/Assets.car`。`tauri.conf.json` 的 `bundle.icon` 已显式列出 `icons/Assets.car`，Tauri 2.12 打包时会原样复制到 `Trackbox.app/Contents/Resources/Assets.car` 并写入 `CFBundleIconName=AppIcon`，不需要打包机运行 `actool`。
+
+本次 `Assets.car` 由 Apple Icon Composer 格式的分层源离线编译（AssetKit 开源实现，commit `2570b902c4bed2e9f637f49531917d45fa296b88`，0 warnings），在 macOS 27.2.1 的 `NSWorkspace` 渲染中验证为原生暖红圆角图标，系统不再把旧式透明 ICNS 缩进白色玻璃底托。若修改图标，请用 Xcode 26+ 的 `actool` 或兼容工具从 `AppIcon.icon` 重新生成并同步更新 `Assets.car`；仅替换 `icon.icns` 不足以更新 macOS 26+ 的外观。
+
+如需重新生成 1024×1024 的传统暖纸磁带主图（可选；它用于派生传统栅格资源，不生成现代分层图标）：
 
 ```bash
 python3 -m pip install pillow numpy
 python3 scripts/generate_brand_icon.py --master /tmp/trackbox-icon-1024.png
 ```
 
-脚本使用 macOS 自带的 `DIN Alternate Bold` 字体，因此目前只在 macOS 上可复现；输出 1024 主图后，其它尺寸的应用图标需另行派生并更新 `src-tauri/icons/`。请勿覆盖已发布的品牌版本，除非有意更新图标。
+脚本使用 macOS 自带的 `DIN Alternate Bold` 字体，因此目前只在 macOS 上可复现；输出 1024 主图后，其它尺寸的传统应用图标需另行派生并更新 `src-tauri/icons/`。请勿覆盖已发布的品牌版本，除非有意更新图标。
 
 ## 外部依赖与许可
 
