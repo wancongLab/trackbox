@@ -11,7 +11,7 @@ interface Props {
  * 创作者：wancongLab（借助 OpenAI Codex 开发）
  */
 
-const APP_VERSION = "0.1.17";
+const APP_VERSION = __APP_VERSION__;
 const GITHUB_URL = "https://github.com/wancongLab";
 
 async function openGithubProfile() {

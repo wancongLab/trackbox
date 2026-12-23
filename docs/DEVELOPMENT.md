@@ -2,7 +2,7 @@
 
 面向想从源码运行、调试或打包 Trackbox 的开发者。产品特性、数据位置与隐私说明见根目录 [README.md](../README.md)。
 
-当前源码版本为 **v0.1.19**（`package.json`、`src-tauri/Cargo.toml`、`src-tauri/tauri.conf.json` 三处一致）。
+当前源码版本为 **v1.0.0**（`package.json`、`src-tauri/Cargo.toml`、`src-tauri/Cargo.lock` 的 trackbox 条目、`src-tauri/tauri.conf.json` 一致）。「关于」窗口显示的版本由 Vite 在构建时从 `package.json` 注入 `__APP_VERSION__`，不再手写常量。
 
 ## 技术栈
 
@@ -103,8 +103,8 @@ codesign --force --deep --sign - --timestamp=none src-tauri/target/release/bundl
 codesign --verify --deep --strict --verbose=2 src-tauri/target/release/bundle/macos/Trackbox.app
 
 # 3. 用 hdiutil verify 校验成品，并只读挂载检查应用签名、版本和文件哈希
-hdiutil verify Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg
-shasum -a 256 -c Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256
+hdiutil verify Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg
+shasum -a 256 -c Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256
 ```
 
 DMG 使用 `hdiutil create -format UDZO -fs HFS+` 从 staging 目录生成，内含 `Trackbox.app`、指向 `/Applications` 的符号链接与 `使用说明-未公证测试版.txt`，staging 不放入 Git。`spctl` 会拒绝且 `stapler` 无票据，这是未公证的预期结果；不要将它们描述为已验证通过。DMG 与 `.sha256` 仅上传为该标签的 GitHub Pre-release 附件，不提交进仓库，也不替代正式的 Developer ID 签名版本。
@@ -114,7 +114,7 @@ DMG 使用 `hdiutil create -format UDZO -fs HFS+` 从 staging 目录生成，内
 - 曲库状态由 `src/store/songs.ts` 的 Zustand store 持有；加载时调用 `src/lib/db.ts` 的 `loadData()`，经 `invoke("load_data")` 读取 Rust 侧数据，改动后由 `saveData()` 经 `invoke("save_data", { data })` 写回。
 - Rust 侧的 `data_path` 将曲库定位为 `app_data_dir()/songs.json`；在 macOS 上即 `~/Library/Application Support/app.trackbox.bgm/songs.json`。
 - `songs.json` 保存歌曲（含备注、入心歌词、歌词、来源、本地文件绑定与使用记录）、场景预设、语言列表、结构场景和视图偏好。真实曲库文件含个人数据，绝不提交到仓库。
-- 在纯浏览器 `pnpm dev` 或 `pnpm preview` 下，`invoke` 不可用，`db.ts` 会退回到 `localStorage` 的 `bgmtag:data` 键，便于只调界面；文件绑定、xlsx 导出、网易云请求等原生能力在此模式下不可用。README 的预览图即以此方式配合合成演示数据渲染，不代表真实用户数据或原生运行状态。
+- 在纯浏览器 `pnpm dev` 或 `pnpm preview` 下，`invoke` 不可用，`db.ts` 会退回到 `localStorage` 的 `bgmtag:data` 键，便于只调界面；文件绑定、xlsx 导出、网易云请求等原生能力在此模式下不可用。README 的预览图即以此方式配合独立、不入库的演示种子渲染：曲目清单由用户提供，标签、备注、高潮时间与使用记录为演示用编辑数据，不代表真实用户数据或原生运行状态；封面、艺人头像与歌词摘录仅为截图展示了公开曲目资料，由单独的预览桩返回，不是原生运行或真实曲库证明。
 
 ## Netease_url 地址解析
 

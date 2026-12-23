@@ -6,11 +6,11 @@
 
 <p align="center"><strong>给每段画面，找到对的声音。</strong></p>
 
-<p align="center">面向视频剪辑师的 macOS 本地 BGM 曲库 · 源码版本 v0.1.19</p>
+<p align="center">面向视频剪辑师的 macOS 本地 BGM 曲库 · 源码版本 v1.0.0</p>
 
 ![Trackbox · 曲匣主界面：曲库索引、曲目列表与曲目档案](docs/images/trackbox-workbench.jpg)
 
-> 上图使用合成的演示曲目在浏览器中渲染，只展示界面与信息组织方式，不代表任何真实用户的曲库；演示数据与音频不在仓库内。
+> 上图为界面演示：曲名、艺人与专辑来自用户提供的演示清单；封面与艺人头像取自公开网易云曲目资料，简短「入心歌词」摘录也仅用于展示字段与排版，相关权利归原权利人。场景、结构、自定义标签、备注、高潮时间与使用记录均为演示用编辑数据，**不代表真实曲库或实际使用记录**。截图在浏览器中渲染，演示数据与音频不在仓库内。
 
 ## 这是什么
 
@@ -22,20 +22,20 @@
 
 > **这不是 Developer ID 签名或 Apple 公证过的正式安装包。** 当前提供的是 ad-hoc 临时签名的 macOS **arm64** 测试包，不包含 Intel 版本，内含现代分层图标资源。macOS 可能拦截首次启动；它只适合愿意在核对文件后自行处理 Gatekeeper 的测试者。面向普通用户正式分发仍需 Developer ID 签名、公证与相应的架构构建。
 
-- 发布说明：[v0.1.19-adhoc-test.1 · 未公证测试包](https://github.com/wancongLab/trackbox/releases/tag/v0.1.19-adhoc-test.1)
-- 下载：[Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg](https://github.com/wancongLab/trackbox/releases/download/v0.1.19-adhoc-test.1/Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg)（5,102,926 字节 / 约 4.87 MiB）与 [SHA-256 校验文件](https://github.com/wancongLab/trackbox/releases/download/v0.1.19-adhoc-test.1/Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256)
-- SHA-256：`3966bfebb57549d70a088e8b789424834caa4495a9982a7c3dbc9b95229ef536`
+- 发布说明：[v1.0.0-adhoc-test.1 · 未公证测试包](https://github.com/wancongLab/trackbox/releases/tag/v1.0.0-adhoc-test.1)
+- 下载：[Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg](https://github.com/wancongLab/trackbox/releases/download/v1.0.0-adhoc-test.1/Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg)（4,918,113 字节 / 约 4.69 MiB）与 [SHA-256 校验文件](https://github.com/wancongLab/trackbox/releases/download/v1.0.0-adhoc-test.1/Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256)
+- SHA-256：`1edd193a3276a9358793363cc00bb7cbb7c5ec53dc5a0c60929c245d4033f2a2`
 
 下载后先校验，再决定是否安装：
 
 ```bash
 cd ~/Downloads
-shasum -a 256 -c Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256
+shasum -a 256 -c Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256
 ```
 
 校验通过后，双击 DMG 将 Trackbox 拖入「应用程序」。若首次启动被拦截，可到「系统设置 → 隐私与安全性 → 安全性」点击「仍要打开」并按提示确认；仅在你已核对哈希且信任来源时，才参考 DMG 内附的测试说明处理这一个应用（`xattr -dr com.apple.quarantine /Applications/Trackbox.app`），不要全局关闭 Gatekeeper。
 
-该测试包来自本仓库 v0.1.19 源码，在 Apple Silicon Mac 上完成了编译、打包、签名与 DMG 挂载检查；**尚未完成真机交互回归、Intel 构建或广泛兼容性验证**。包内不含任何曲库数据、Cookie 或 Netease_url 服务。图标渲染已在构建机的 macOS `NSWorkspace` 中核对为原生暖红圆角图标，未再套用旧式白色玻璃底托。源码运行与自行构建见下文。
+该测试包来自本仓库 v1.0.0 源码，在 Apple Silicon Mac 上完成了编译、打包、签名与 DMG 挂载检查；**尚未完成真机交互回归、Intel 构建或广泛兼容性验证**。包内不含任何曲库数据、Cookie 或 Netease_url 服务。图标渲染已在构建机的 macOS `NSWorkspace` 中核对为原生暖红圆角图标，未再套用旧式白色玻璃底托。版本号改为 1.0.0 是用户的命名决定，不代表已正式发行或已完成上述验证；应用内「关于」显示的版本改为构建时从 `package.json` 注入。源码运行与自行构建见下文。
 
 ## 功能总览
 

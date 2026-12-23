@@ -1,6 +1,6 @@
 # 本地 Netease_url 服务安装指南
 
-适用于 Trackbox v0.1.19。Trackbox 的网易云链接导入、歌词抓取、在线播放与下载功能，需要你自行安装并运行独立的第三方开源服务 [Suxiaoqinx/Netease_url](https://github.com/Suxiaoqinx/Netease_url)。
+适用于 Trackbox v1.0.0。Trackbox 的网易云链接导入、歌词抓取、在线播放与下载功能，需要你自行安装并运行独立的第三方开源服务 [Suxiaoqinx/Netease_url](https://github.com/Suxiaoqinx/Netease_url)。
 
 > **先说明**：Netease_url 不是 Trackbox 的内置组件，也不随 Trackbox 仓库分发。在 Trackbox 设置中填了 `http://127.0.0.1:5001` 并不等于装好了服务；你需要先在自己的电脑上安装、配置并启动它。
 

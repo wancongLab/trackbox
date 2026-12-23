@@ -1,6 +1,6 @@
 [package]
 name = "trackbox"
-version = "0.1.19"
+version = "1.0.0"
 description = "Background music tagging tool for video editors"
 authors = ["Trackbox"]
 edition = "2021"
