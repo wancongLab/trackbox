@@ -18,6 +18,25 @@
 
 它是一个跑在本机的 macOS 桌面应用（Tauri 2），曲库保存在你自己的电脑上，不依赖云端账号。
 
+## 测试构建下载（未公证，仅 Apple Silicon）
+
+> **这不是 Developer ID 签名或 Apple 公证过的正式安装包。** 当前提供的是 ad-hoc 临时签名的 macOS **arm64** 测试包，不包含 Intel 版本。macOS 可能拦截首次启动；它只适合愿意在核对文件后自行处理 Gatekeeper 的测试者。面向普通用户正式分发仍需 Developer ID 签名、公证与相应的架构构建。
+
+- 发布说明：[v0.1.19-adhoc-test.1 · 未公证测试包](https://github.com/wancongLab/trackbox/releases/tag/v0.1.19-adhoc-test.1)
+- 下载：[Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg](https://github.com/wancongLab/trackbox/releases/download/v0.1.19-adhoc-test.1/Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg)（4,401,645 字节 / 约 4.20 MiB）与 [SHA-256 校验文件](https://github.com/wancongLab/trackbox/releases/download/v0.1.19-adhoc-test.1/Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256)
+- SHA-256：`e9bf1c48607833794de98adfaeb08994215c4339f2912a7523cf672cc30ac543`
+
+下载后先校验，再决定是否安装：
+
+```bash
+cd ~/Downloads
+shasum -a 256 -c Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256
+```
+
+校验通过后，双击 DMG 将 Trackbox 拖入「应用程序」。若首次启动被拦截，可到「系统设置 → 隐私与安全性 → 安全性」点击「仍要打开」并按提示确认；仅在你已核对哈希且信任来源时，才参考 DMG 内附的测试说明处理这一个应用（`xattr -dr com.apple.quarantine /Applications/Trackbox.app`），不要全局关闭 Gatekeeper。
+
+该测试包来自本仓库 v0.1.19 源码，在 Apple Silicon Mac 上完成了编译、打包、签名与 DMG 挂载检查；**尚未完成真机交互回归、Intel 构建或广泛兼容性验证**。包内不含任何曲库数据、Cookie 或 Netease_url 服务。源码运行与自行构建见下文。
+
 ## 功能总览
 
 - **按镜头场景整理**：用「旅行」「夜景」「美食」等场景给曲目归类，左侧「场景库」即筛选项，可自行增删场景。
@@ -66,7 +85,7 @@ pnpm build
 ```
 
 - 如果较新版本的 pnpm 在安装阶段提示 `ERR_PNPM_IGNORED_BUILDS`（esbuild 构建脚本被忽略），请改用与锁文件匹配的 pnpm 9：`npx --yes pnpm@9.15.0 install --frozen-lockfile`。
-- 仓库只公开源码，**不附带已签名或公证的安装包**。如需在本机打包 macOS `.app`：`pnpm tauri build --bundles app`，产物位于 `src-tauri/target/release/bundle/macos/Trackbox.app`；对外分发前请自行完成 Developer ID 签名与公证。
+- 当前唯一的公开二进制是上方的**未公证 ad-hoc 测试 DMG**，它作为 GitHub Pre-release 附件发布，不进入源码树，也不是正式分发版本。自行打包 macOS `.app` 可运行 `pnpm tauri build --bundles app`，产物位于 `src-tauri/target/release/bundle/macos/Trackbox.app`；正式对外分发前需完成 Developer ID 签名与公证。
 - 更多入口说明、浏览器开发回退与排障见 [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)。
 
 ## 外部依赖：本地 Netease_url 服务

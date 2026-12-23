@@ -22,7 +22,7 @@
 | Rust | stable 工具链 + Cargo（建议通过 rustup 安装） |
 | Python 3（可选） | 仅重新生成品牌图标时需要 `Pillow` 与 `numpy` |
 
-**验证边界**：本次发布准备在 macOS + Node v26.14.0 + pnpm 9.15.0 下执行了冻结锁文件安装与前端构建，均成功；未在本轮重跑完整 Rust 编译或 Tauri 打包。前端浏览器预览不能替代原生功能验证。
+**验证边界**：在 Apple Silicon Mac + Node v26.14.0 + pnpm 9.15.0 下，已执行冻结锁文件安装、前端构建、`pnpm tauri build --bundles app` 原生编译打包（耗时 6 分 12 秒，产出 `Trackbox.app` 7.47 MiB）、完整 bundle 的 ad-hoc 签名与 `codesign --verify --deep --strict`，以及 DMG 的 `hdiutil verify` 和只读挂载回读。本轮未在 Intel 或干净的其他 Mac 上验证，也未做完整真机交互回归；前端浏览器预览不能替代原生功能验证。
 
 ## 目录与入口
 
@@ -88,7 +88,26 @@ cargo check --manifest-path src-tauri/Cargo.toml --release --locked
 cargo test  --manifest-path src-tauri/Cargo.toml --locked
 ```
 
-`pnpm tauri build --bundles app` 的 macOS 产物在 `src-tauri/target/release/bundle/macos/Trackbox.app`。仓库不提交任何构建产物或预编译安装包；对外分发前请自行完成 Developer ID 签名与公证。
+`pnpm tauri build --bundles app` 的 macOS 产物在 `src-tauri/target/release/bundle/macos/Trackbox.app`，该命令本身不生成 DMG。源码树不提交任何构建产物或预编译安装包；目前唯一对外提供的二进制是明确标注未公证的 ad-hoc 测试 DMG，作为 GitHub Pre-release 附件发布（见根目录 README）。
+
+## 未公证测试包（当前测试渠道）
+
+当前没有 Developer ID 证书，因此公开测试包只使用 ad-hoc 签名，并在下载页、README 和包内说明中标注「未公证，仅供测试」。正式分发前仍需申请 Developer ID、签名并完成 Apple 公证。测试包的实际构建步骤（仓库根目录，Apple Silicon）：
+
+```bash
+# 1. 编译 Rust 与打包 .app；把构建机主目录在二进制调试路径中重映射为合成前缀，发布前仍应扫描产物
+RUSTFLAGS="--remap-path-prefix=$HOME=/build" pnpm tauri build --bundles app
+
+# 2. 为完整 bundle 写 ad-hoc 签名并验证；链接器只写 linker-signed 不足以封装分发
+codesign --force --deep --sign - --timestamp=none src-tauri/target/release/bundle/macos/Trackbox.app
+codesign --verify --deep --strict --verbose=2 src-tauri/target/release/bundle/macos/Trackbox.app
+
+# 3. 用 hdiutil verify 校验成品，并只读挂载检查应用签名、版本和文件哈希
+hdiutil verify Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg
+shasum -a 256 -c Trackbox_0.1.19_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256
+```
+
+DMG 使用 `hdiutil create -format UDZO -fs HFS+` 从 staging 目录生成，内含 `Trackbox.app`、指向 `/Applications` 的符号链接与 `使用说明-未公证测试版.txt`，staging 不放入 Git。`spctl` 会拒绝且 `stapler` 无票据，这是未公证的预期结果；不要将它们描述为已验证通过。DMG 与 `.sha256` 仅上传为该标签的 GitHub Pre-release 附件，不提交进仓库，也不替代正式的 Developer ID 签名版本。
 
 ## 数据流与浏览器回退
 
