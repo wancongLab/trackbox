@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.pnp.*
+.yarn/
+!.yarn/patches
+!.yarn/releases
+
+# Frontend build output and caches
+dist/
+dist-ssr/
+.vite/
+coverage/
+*.tsbuildinfo
+tsconfig*.tsbuildinfo
+.tsbuildinfo*
+*.local
+
+# Rust / Tauri build output
+# Cargo.lock is intentionally tracked for reproducible application builds.
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Local user data, credentials and environment files — never commit these
+songs.json
+cookie.txt
+.env
+.env.*
+*.pem
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,33 @@
+[package]
+name = "trackbox"
+version = "0.1.19"
+description = "Background music tagging tool for video editors"
+authors = ["Trackbox"]
+edition = "2021"
+
+[lib]
+name = "trackbox_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+futures-util = "0.3"  # bounded concurrent detail enrichment for list responses
+id3 = "1.16"   # ID3v2 metadata writer (MP3)
+lofty = "0.25"  # Audio metadata library (FLAC, MP3, MP4, OGG, WAV) — for FLAC Vorbis comments
+rust_xlsxwriter = "0.79"  # Pure Rust XLSX writer (no Excel/Office needed)
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
