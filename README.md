@@ -14,11 +14,11 @@
 
 ## 演示视频
 
-[![点击打开 Trackbox 曲匣定稿演示视频（MP4）](demo/Trackbox-demo-poster.jpg)](demo/Trackbox-demo-1080p.mp4)
+[![点击打开 Trackbox 曲匣演示视频（MP4）](demo/Trackbox-demo-poster.jpg)](demo/Trackbox-demo-1080p.mp4)
 
-[观看定稿演示视频](demo/Trackbox-demo-1080p.mp4)（[`demo/Trackbox-demo-1080p.mp4`](demo/Trackbox-demo-1080p.mp4)，1920×1080 / 30 fps，100.011 秒，13,954,636 字节 / 约 13.3 MiB）。
+[观看演示视频](demo/Trackbox-demo-1080p.mp4)（[`demo/Trackbox-demo-1080p.mp4`](demo/Trackbox-demo-1080p.mp4)，1920×1080 / 30 fps，100.011 秒，8,966,328 字节 / 约 8.55 MiB）。为便于在 GitHub 页面直接播放，本片是 v4 定稿原片的网络播放版，转码为 H.264 High + AAC 立体声，保留原始帧率、分辨率与完整片尾。
 
-点击封面或链接可打开仓库内的最终 v4 演示片，片尾署名为作者 `wancongLab`、[作者主页](https://github.com/wancongLab)与仓库地址。影片演示了按场景整理曲目、搜索筛选、入心歌词与批量管理；片中出现的曲目、封面、音频与歌词引用仅用于项目功能展示，相关权利归原权利人。演示视频与封面单独放在 `demo/`，不参与应用构建。
+点击封面或链接可打开仓库内的 v4 演示片，片尾署名为作者 `wancongLab`、[作者主页](https://github.com/wancongLab)与仓库地址。影片演示了按场景整理曲目、搜索筛选、入心歌词与批量管理；片中出现的曲目、封面、音频与歌词引用仅用于项目功能展示，相关权利归原权利人。演示视频与封面单独放在 `demo/`，不参与应用构建。
 
 ## 这是什么
 
