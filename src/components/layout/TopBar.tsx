@@ -241,8 +241,8 @@ function RecentPlaysDropdown() {
             top: btnRect.bottom + 4,
             left: Math.max(8, btnRect.right - 288),
             width: 288,
-            background: "var(--bg-primary, #F5F5F7)",
-            backgroundColor: "var(--bg-primary, #F5F5F7)",
+            background: "var(--bg-primary, #FAF7F3)",
+            backgroundColor: "var(--bg-primary, #FAF7F3)",
             opacity: 1,
             border: "1px solid rgba(120,120,128,0.25)",
             zIndex: 2147483647,
@@ -292,4 +292,3 @@ function RecentPlaysDropdown() {
     </div>
   );
 }
-

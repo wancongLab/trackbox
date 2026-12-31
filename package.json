@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "check:icon": "node scripts/verify_icon_assets.mjs",
+    "build": "npm run check:icon && tsc -b && vite build",
     "preview": "vite preview",
     "tauri": "tauri"
   },

@@ -284,6 +284,15 @@ export function CenterPanel() {
           const isActiveRow = song.id === listCursorId || song.id === selectedId;
           const isBatchSelected = selectedIds.includes(song.id);
           const noteExcerpt = song.notes?.replace(/\s+/g, " ").trim() ?? "";
+          const vipBadge = song.isVip ? (
+            <span
+              className="text-[10px] font-semibold px-1 py-0.5 rounded whitespace-nowrap"
+              style={{ background: "var(--accent-fill)", color: "white" }}
+              title="VIP / 需要会员或 Cookie"
+            >
+              VIP
+            </span>
+          ) : null;
           return (
             <div
               key={song.id}
@@ -379,7 +388,7 @@ export function CenterPanel() {
 
               {!compactView ? (
                 // 标签在上、备注摘要在下；右侧两行整体与左侧歌词所在行平行。
-                <div className="song-row-side hidden sm:flex">
+                <div className="song-row-side hidden sm:grid">
                   <div className="song-row-tags flex flex-wrap items-center justify-end gap-1.5 min-w-0">
                     {/* 场景大色块 */}
                     <div className="hidden md:flex items-center gap-1.5 flex-shrink-0">
@@ -427,6 +436,10 @@ export function CenterPanel() {
                       </div>
                     )}
                   </div>
+                  {/* VIP 是标签行的一员：和 .song-row-tags 在同一网格行内垂直居中（D-053）。 */}
+                  <div className="song-row-vip-slot" aria-hidden={!song.isVip}>
+                    {vipBadge}
+                  </div>
                   {noteExcerpt && (
                     <div
                       className="song-note-excerpt"
@@ -461,7 +474,6 @@ export function CenterPanel() {
                   </div>
                 )
               )}
-              {/* VIP 标记 — 最前 */}
               {compactView && song.importantLyrics && (
                 <span
                   className="flex-shrink-0 text-[12px]"
@@ -472,13 +484,10 @@ export function CenterPanel() {
                   ❝
                 </span>
               )}
-              {song.isVip && (
-                <div
-                  className="flex-shrink-0 text-[10px] font-semibold px-1 py-0.5 rounded"
-                  style={{ background: "var(--accent-fill)", color: "white" }}
-                  title="VIP / 需要会员或 Cookie"
-                >
-                  VIP
+              {compactView && (
+                // 紧凑模式没有备注行，整行与标签行同高，仍保留 25px 槽位（D-052）。
+                <div className="song-row-vip-slot" aria-hidden={!song.isVip}>
+                  {vipBadge}
                 </div>
               )}
 

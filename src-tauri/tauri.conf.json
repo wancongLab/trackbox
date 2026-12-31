@@ -6,7 +6,7 @@
   "build": {
     "beforeDevCommand": "./node_modules/.bin/vite",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "./node_modules/.bin/vite build",
+    "beforeBuildCommand": "node scripts/verify_icon_assets.mjs && ./node_modules/.bin/vite build",
     "frontendDist": "../dist"
   },
   "app": {

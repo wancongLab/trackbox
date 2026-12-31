@@ -22,7 +22,7 @@
 | Rust | stable 工具链 + Cargo（建议通过 rustup 安装） |
 | Python 3（可选） | 仅重新生成品牌图标时需要 `Pillow` 与 `numpy` |
 
-**验证边界**：在 Apple Silicon Mac + Node v26.14.0 + pnpm 9.15.0 下，已执行冻结锁文件安装、前端构建、`pnpm tauri build --bundles app` 原生编译打包（耗时 6 分 12 秒，产出 `Trackbox.app` 7.47 MiB）、完整 bundle 的 ad-hoc 签名与 `codesign --verify --deep --strict`，以及 DMG 的 `hdiutil verify` 和只读挂载回读。本轮未在 Intel 或干净的其他 Mac 上验证，也未做完整真机交互回归；前端浏览器预览不能替代原生功能验证。
+**验证边界**：在 Apple Silicon Mac（macOS 27.2.1 / 26B131）+ Node v26.14.0 + pnpm 9.15.0 + Rust 1.98.1 下，已执行冻结锁文件安装、前端构建、`pnpm tauri build --bundles app` 原生编译打包（Rust release 1 分 41 秒，整体 1 分 46 秒，产出 `Trackbox.app` 8.21 MiB）、完整 bundle 的 ad-hoc 签名与 `codesign --verify --deep --strict`，以及 DMG 的 `hdiutil verify` 和只读挂载回读。本轮未在 Intel 或干净的其他 Mac 上验证，也未做完整真机交互回归；前端浏览器预览不能替代原生功能验证。
 
 ## 目录与入口
 
@@ -45,12 +45,13 @@
 │   ├── src/lib.rs                Tauri 命令注册、曲库读写、文件与导出
 │   ├── src/netease_local.rs      Netease_url 地址判定与本地服务请求（含单元测试）
 │   ├── capabilities/default.json Tauri 2 权限声明
-│   ├── icons/                    应用图标（icns / ico / png）
+│   ├── icons/                    应用图标（icns / ico / png、AppIcon.icon 与 Assets.car）
 │   ├── Cargo.toml / Cargo.lock
 │   ├── build.rs
 │   └── tauri.conf.json
-├── public/                       品牌 Logo 静态资源
+├── public/                       品牌 Logo、作者头像、支持二维码等静态资源
 ├── scripts/generate_brand_icon.py 可复现的暖纸磁带图标脚本（可选）
+├── scripts/verify_icon_assets.mjs 校验现代图标资源与 bundle 配置
 ├── docs/                         本说明、本地服务指南、界面预览图
 ├── song-import-template.csv      CSV 导入列格式示例
 ├── package.json / pnpm-lock.yaml / pnpm-workspace.yaml
@@ -74,7 +75,7 @@ pnpm tauri dev
 # 仅启动 Vite 浏览器开发服务器（无 Tauri 能力，见下方回退说明）
 pnpm dev
 
-# 类型检查 + 前端生产构建（tsc -b && vite build）→ dist/
+# 图标资源校验 + 类型检查 + 前端生产构建 → dist/
 pnpm build
 
 # 预览 dist/（纯静态，不含原生能力）
@@ -114,7 +115,7 @@ DMG 使用 `hdiutil create -format UDZO -fs HFS+` 从 staging 目录生成，内
 - 曲库状态由 `src/store/songs.ts` 的 Zustand store 持有；加载时调用 `src/lib/db.ts` 的 `loadData()`，经 `invoke("load_data")` 读取 Rust 侧数据，改动后由 `saveData()` 经 `invoke("save_data", { data })` 写回。
 - Rust 侧的 `data_path` 将曲库定位为 `app_data_dir()/songs.json`；在 macOS 上即 `~/Library/Application Support/app.trackbox.bgm/songs.json`。
 - `songs.json` 保存歌曲（含备注、入心歌词、歌词、来源、本地文件绑定与使用记录）、场景预设、语言列表、结构场景和视图偏好。真实曲库文件含个人数据，绝不提交到仓库。
-- 在纯浏览器 `pnpm dev` 或 `pnpm preview` 下，`invoke` 不可用，`db.ts` 会退回到 `localStorage` 的 `bgmtag:data` 键，便于只调界面；文件绑定、xlsx 导出、网易云请求等原生能力在此模式下不可用。README 的预览图即以此方式配合独立、不入库的演示种子渲染：曲目清单由用户提供，标签、备注、高潮时间与使用记录为演示用编辑数据，不代表真实用户数据或原生运行状态；封面、艺人头像与歌词摘录仅为截图展示了公开曲目资料，由单独的预览桩返回，不是原生运行或真实曲库证明。
+- 在纯浏览器 `pnpm dev` 或 `pnpm preview` 下，`invoke` 不可用，`db.ts` 会退回到 `localStorage` 的 `bgmtag:data` 键，便于只调界面；文件绑定、xlsx 导出、网易云请求等原生能力在此模式下不可用。README 的预览图（`docs/images/trackbox-workbench-warm.jpg`）即以此方式配合独立、不入库的演示种子渲染：曲目清单由用户提供，标签、备注、高潮时间与使用记录为演示用编辑数据，不代表真实用户数据或原生运行状态；封面、艺人头像与歌词摘录仅为截图展示了公开曲目资料，由单独的预览桩返回，不是原生运行或真实曲库证明。
 
 ## Netease_url 地址解析
 

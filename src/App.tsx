@@ -10,6 +10,7 @@ import { searchSongs, getSongDetail, getLyric, neteaseSongToParsed } from "./lib
 import type { ParsedSong } from "./lib/netease";
 import { HelpModal } from "./components/modals/HelpModal";
 import { AboutModal } from "./components/modals/AboutModal";
+import { SupportModal } from "./components/modals/SupportModal";
 import { SettingsModal } from "./components/modals/SettingsModal";
 import { useRef } from "react";
 import { BatchToolbar } from "./components/ui/BatchToolbar";
@@ -24,7 +25,7 @@ import {
   pickSupportedAudioPath,
 } from "./lib/dropZones";
 
-type ModalKind = null | "quickadd" | "import" | "help" | "settings" | "about";
+type ModalKind = null | "quickadd" | "import" | "help" | "settings" | "about" | "support";
 
 export default function App() {
   console.log("[Trackbox] App mounted");
@@ -184,7 +185,8 @@ export default function App() {
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       if (e.key === "Escape") {
         if (modal) setModal(null);
-        else if (selectedId) selectSong(null);
+        // 编辑 / 删除确认弹窗挂在 RightPanel 内，有自己的 Esc 处理；此处不能把详情栏一并关掉。
+        else if (selectedId && !document.querySelector('[role="dialog"][aria-modal="true"]')) selectSong(null);
       } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "e" && selectedId) {
         e.preventDefault();
         window.dispatchEvent(new CustomEvent("bgmtag:edit-selected"));
@@ -291,7 +293,12 @@ export default function App() {
       )}
       {modal === "help" && <HelpModal onClose={() => setModal(null)} />}
       {modal === "settings" && <SettingsModal onClose={() => setModal(null)} />}
-      {modal === "about" && <AboutModal onClose={() => setModal(null)} />}
+      {modal === "about" && (
+        <AboutModal onClose={() => setModal(null)} onOpenSupport={() => setModal("support")} />
+      )}
+      {modal === "support" && (
+        <SupportModal onClose={() => setModal(null)} onBack={() => setModal("about")} />
+      )}
 
       {(batchMode || selectedIds.length > 0) && (
         <BatchToolbar selectedIds={selectedIds} onClose={exitBatch} />

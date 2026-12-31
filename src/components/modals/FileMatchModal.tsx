@@ -114,8 +114,8 @@ export function FileMatchModal({ onClose, meta, audioPath, onPick, onManual }: P
       <div
         className="w-[640px] max-h-[85vh] flex flex-col rounded-2xl shadow-2xl overflow-hidden"
         style={{
-          background: "var(--bg-primary, #F5F5F7)",
-          backgroundColor: "var(--bg-primary, #F5F5F7)",
+          background: "var(--bg-primary, #FAF7F3)",
+          backgroundColor: "var(--bg-primary, #FAF7F3)",
           opacity: 1,
           border: "1px solid rgba(120,120,128,0.25)",
         }}

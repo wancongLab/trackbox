@@ -6,6 +6,7 @@ import type { Song, StructureTag } from "../../types";
 import { colorFor, fillFor } from "../../lib/color";
 import { artistMatches } from "../../lib/netease";
 import { useSongArtwork } from "../../lib/useSongArtwork";
+import { ConfirmDialog } from "./ConfirmDialog";
 
 interface Props {
   song: Song;
@@ -22,6 +23,7 @@ export function EditSongModal({ song, onClose }: Props) {
   const structureScenes = useSongsStore((s) => s.structureScenes);
   const allSongs = useSongsStore((s) => s.songs);
   const updateSong = useSongsStore((s) => s.updateSong);
+  const deleteSong = useSongsStore((s) => s.deleteSong);
   const upsertScene = useSongsStore((s) => s.upsertScene);
   const artwork = useSongArtwork(song);
 
@@ -41,6 +43,7 @@ export function EditSongModal({ song, onClose }: Props) {
   const [importantLyrics, setImportantLyrics] = useState(song.importantLyrics ?? "");
   const [artistAvatarBrokenUrl, setArtistAvatarBrokenUrl] = useState<string | null>(null);
   const [albumCoverBrokenUrl, setAlbumCoverBrokenUrl] = useState<string | null>(null);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const nameRef = useRef<HTMLInputElement>(null);
 
@@ -56,13 +59,18 @@ export function EditSongModal({ song, onClose }: Props) {
   }, [name, allSongs, song.id]);
 
   useEffect(() => {
-    setTimeout(() => nameRef.current?.focus(), 50);
+    const timer = window.setTimeout(() => nameRef.current?.focus(), 50);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      // 确认框打开时由它自己处理 Esc；否则同一按键会把两层弹窗一起关掉。
+      if (e.key === "Escape" && !showDeleteConfirm) onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, showDeleteConfirm]);
 
   const durationSec = durationInput ? parseDuration(durationInput) : 0;
   const climaxSec = climaxInput ? parseDuration(climaxInput) : undefined;
@@ -145,38 +153,44 @@ export function EditSongModal({ song, onClose }: Props) {
     onClose();
   };
 
+  const handleDelete = () => {
+    deleteSong(song.id);
+    onClose();
+  };
+
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center"
-      style={{ background: "rgba(0,0,0,0.4)" }}
-      onClick={onClose}
-    >
+    <>
       <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="edit-song-title"
-        className="modal-pop w-[640px] max-w-[calc(100vw-32px)] max-h-[88vh] flex flex-col overflow-hidden rounded-2xl shadow-2xl"
-        style={{ background: "var(--bg-primary)" }}
-        onClick={(e) => e.stopPropagation()}
+        className="fixed inset-0 z-50 flex items-center justify-center"
+        style={{ background: "rgba(0,0,0,0.4)" }}
+        onClick={onClose}
       >
         <div
-          className="flex flex-shrink-0 items-center justify-between px-6 py-4 border-b"
-          style={{ borderColor: "var(--border)" }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="edit-song-title"
+          className="modal-pop w-[640px] max-w-[calc(100vw-32px)] max-h-[88vh] flex flex-col overflow-hidden rounded-2xl shadow-2xl"
+          style={{ background: "var(--bg-primary)" }}
+          onClick={(e) => e.stopPropagation()}
         >
-          <h2 id="edit-song-title" className="text-[18px] font-semibold tracking-tight">编辑歌曲</h2>
-          <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-full flex items-center justify-center"
-            style={{ background: "var(--bg-subtle)" }}
-            aria-label="关闭编辑"
-            title="关闭 (Esc)"
+          <div
+            className="flex flex-shrink-0 items-center justify-between px-6 py-4 border-b"
+            style={{ borderColor: "var(--border)" }}
           >
-            ×
-          </button>
-        </div>
+            <h2 id="edit-song-title" className="text-[18px] font-semibold tracking-tight">编辑歌曲</h2>
+            <button
+              onClick={onClose}
+              className="w-8 h-8 rounded-full flex items-center justify-center"
+              style={{ background: "var(--bg-subtle)" }}
+              aria-label="关闭编辑"
+              title="关闭 (Esc)"
+            >
+              ×
+            </button>
+          </div>
 
-        {/* 只让表单主体滚动，保存按钮永远留在视野内（D-011） */}
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+          {/* 只让表单主体滚动，保存按钮永远留在视野内（D-011） */}
+          <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
         {/* 基本信息 */}
         <SectionTitle>基本信息</SectionTitle>
         <div className="grid grid-cols-2 gap-3 mb-4">
@@ -439,39 +453,63 @@ export function EditSongModal({ song, onClose }: Props) {
           className="w-full px-3 py-2 rounded-md outline-none text-[13px] resize-none"
           style={{ background: "var(--bg-input)", color: "var(--fg-primary)" }}
         />
-        </div>
-
-        {/* 操作栏不参与滚动；禁用时直接说明缺什么，而不是只把按钮变灰 */}
-        <div
-          className="flex flex-shrink-0 flex-wrap items-center justify-between gap-3 px-6 py-4 border-t"
-          style={{ borderColor: "var(--border)", background: "var(--bg-primary)" }}
-        >
-          <div
-            className="min-w-0 flex-1 text-[12px] leading-snug"
-            style={{ color: canSave ? "var(--fg-tertiary)" : "var(--accent-text)" }}
-            role={canSave ? undefined : "status"}
-          >
-            {canSave ? "信息已完整" : `还需填写：${missingFields.join("、")}`}
           </div>
-          <div className="flex flex-shrink-0 gap-2">
-            <button
-              onClick={onClose}
-              className="h-9 px-4 text-[13px] rounded-lg"
-              style={{ background: "var(--bg-subtle)", color: "inherit" }}
-            >
-              取消 (Esc)
-            </button>
-            <button
-              onClick={handleSave}
-              disabled={!canSave}
-              className="btn-primary h-9 px-5 text-[13px] font-medium rounded-lg"
-            >
-              保存修改
-            </button>
+
+          {/* 操作栏不参与滚动；禁用时直接说明缺什么，而不是只把按钮变灰 */}
+          <div
+            className="flex flex-shrink-0 flex-wrap items-center justify-between gap-3 px-6 py-4 border-t"
+            style={{ borderColor: "var(--border)", background: "var(--bg-primary)" }}
+          >
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowDeleteConfirm(true)}
+                className="edit-delete-btn flex h-9 flex-shrink-0 items-center gap-1.5 rounded-lg px-3 text-[12px] font-medium"
+                title="从曲库中删除这首歌曲"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6M10 11v6M14 11v6" />
+                </svg>
+                删除歌曲
+              </button>
+              <div
+                className="min-w-0 text-[12px] leading-snug"
+                style={{ color: canSave ? "var(--fg-tertiary)" : "var(--accent-text)" }}
+                role={canSave ? undefined : "status"}
+              >
+                {canSave ? "信息已完整" : `还需填写：${missingFields.join("、")}`}
+              </div>
+            </div>
+            <div className="flex flex-shrink-0 gap-2">
+              <button
+                onClick={onClose}
+                className="h-9 px-4 text-[13px] rounded-lg"
+                style={{ background: "var(--bg-subtle)", color: "inherit" }}
+              >
+                取消 (Esc)
+              </button>
+              <button
+                onClick={handleSave}
+                disabled={!canSave}
+                className="btn-primary h-9 px-5 text-[13px] font-medium rounded-lg"
+              >
+                保存修改
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+      {showDeleteConfirm && (
+        <ConfirmDialog
+          title="删除歌曲？"
+          message={`将从曲库移除「${name.trim() || song.name}」，并一并移除它的备注、歌词和所有使用记录。本地音频文件不会被删除。此操作无法撤销。`}
+          confirmText="删除歌曲"
+          danger
+          onConfirm={handleDelete}
+          onCancel={() => setShowDeleteConfirm(false)}
+        />
+      )}
+    </>
   );
 }
 

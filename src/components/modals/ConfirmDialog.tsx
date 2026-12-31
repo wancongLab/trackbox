@@ -38,6 +38,9 @@ export function ConfirmDialog({
       onClick={onCancel}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
         className="modal-pop w-[400px] rounded-2xl p-5 shadow-2xl"
         style={{ background: "var(--bg-primary)" }}
         onClick={(e) => e.stopPropagation()}

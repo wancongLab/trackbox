@@ -8,15 +8,15 @@
 
 <p align="center">面向视频剪辑师的 macOS 本地 BGM 曲库 · 源码版本 v1.0.0</p>
 
-![Trackbox · 曲匣主界面：曲库索引、曲目列表与曲目档案](docs/images/trackbox-workbench.jpg)
+![Trackbox · 曲匣主界面：曲库索引、曲目列表与曲目档案](docs/images/trackbox-workbench-warm.jpg)
 
-> 上图为界面演示：曲名、艺人与专辑来自用户提供的演示清单；封面与艺人头像取自公开网易云曲目资料，简短「入心歌词」摘录也仅用于展示字段与排版，相关权利归原权利人。场景、结构、自定义标签、备注、高潮时间与使用记录均为演示用编辑数据，**不代表真实曲库或实际使用记录**。截图在浏览器中渲染，演示数据与音频不在仓库内。
+> 上图为当前暖纸配色的界面演示：曲名、艺人与专辑来自用户提供的演示清单；封面与艺人头像取自公开网易云曲目资料，简短「入心歌词」摘录也仅用于展示字段与排版，相关权利归原权利人。场景、结构、自定义标签、备注、高潮时间与使用记录均为演示用编辑数据，**不代表真实曲库或实际使用记录**。截图在浏览器中渲染，演示数据与音频不在仓库内。
 
 ## 演示视频
 
 [![在 GitHub 在线观看 Trackbox 曲匣演示视频](demo/Trackbox-demo-poster.jpg)](https://github.com/wancongLab/trackbox/issues/1)
 
-[在线观看演示视频](https://github.com/wancongLab/trackbox/issues/1) · [下载网络播放版 MP4](demo/Trackbox-demo-1080p.mp4)（1920×1080 / 30 fps，100.011 秒，8,966,328 字节 / 约 8.55 MiB）。在线观看由 [公开演示 #1](https://github.com/wancongLab/trackbox/issues/1) 的 GitHub 原生视频附件提供网页播放器，不需要先下载。GitHub 的仓库文件页不会内联播放 MP4，因此封面和「在线观看」都指向该播放页；`demo/` 中保留的网络播放版是 v4 定稿原片经 H.264 High + AAC 立体声转码的副本，保留原始分辨率、帧率、时长与完整片尾。
+[在线观看演示视频](https://github.com/wancongLab/trackbox/issues/1) · [下载网络播放版 MP4](demo/Trackbox-demo-1080p.mp4)（1920×1080 / 30 fps，100.011 秒，9,933,177 字节 / 约 9.47 MiB）。在线观看由 [公开演示 #1](https://github.com/wancongLab/trackbox/issues/1) 的 GitHub 原生视频附件提供网页播放器，不需要先下载。GitHub 的仓库文件页不会内联播放 MP4，因此封面和「在线观看」都指向该播放页；`demo/` 中保留的是最新 V5 定稿原片的网络播放版（H.264 High + AAC 立体声转码，保留原始分辨率、帧率、时长与完整片尾）。
 
 影片片尾署名为作者 `wancongLab`、[作者主页](https://github.com/wancongLab)与仓库地址。影片演示了按场景整理曲目、搜索筛选、入心歌词与批量管理；片中出现的曲目、封面、音频与歌词引用仅用于项目功能展示，相关权利归原权利人。演示视频与封面不参与应用构建。
 
@@ -26,13 +26,13 @@
 
 它是一个跑在本机的 macOS 桌面应用（Tauri 2），曲库保存在你自己的电脑上，不依赖云端账号。
 
-## 测试构建下载（未公证，仅 Apple Silicon）
+## 测试构建下载（2026-12-31 更新，未公证，仅 Apple Silicon）
 
 > **这不是 Developer ID 签名或 Apple 公证过的正式安装包。** 当前提供的是 ad-hoc 临时签名的 macOS **arm64** 测试包，不包含 Intel 版本，内含现代分层图标资源。macOS 可能拦截首次启动；它只适合愿意在核对文件后自行处理 Gatekeeper 的测试者。面向普通用户正式分发仍需 Developer ID 签名、公证与相应的架构构建。
 
-- 发布说明：[v1.0.0-adhoc-test.1 · 未公证测试包](https://github.com/wancongLab/trackbox/releases/tag/v1.0.0-adhoc-test.1)
-- 下载：[Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg](https://github.com/wancongLab/trackbox/releases/download/v1.0.0-adhoc-test.1/Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg)（4,918,113 字节 / 约 4.69 MiB）与 [SHA-256 校验文件](https://github.com/wancongLab/trackbox/releases/download/v1.0.0-adhoc-test.1/Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256)
-- SHA-256：`1edd193a3276a9358793363cc00bb7cbb7c5ec53dc5a0c60929c245d4033f2a2`
+- 发布说明：[v1.0.0-adhoc-test.2 · 未公证测试包（2026-12-31 更新）](https://github.com/wancongLab/trackbox/releases/tag/v1.0.0-adhoc-test.2)
+- 下载：[Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg](https://github.com/wancongLab/trackbox/releases/download/v1.0.0-adhoc-test.2/Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg)（5,148,398 字节 / 约 4.91 MiB）与 [SHA-256 校验文件](https://github.com/wancongLab/trackbox/releases/download/v1.0.0-adhoc-test.2/Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256)
+- SHA-256：`784caaa2cc2d0f7a32a58bd763a01bff86badf52cc0f8e73d1eee63eeb4f5338`
 
 下载后先校验，再决定是否安装：
 
@@ -43,7 +43,7 @@ shasum -a 256 -c Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256
 
 校验通过后，双击 DMG 将 Trackbox 拖入「应用程序」。若首次启动被拦截，可到「系统设置 → 隐私与安全性 → 安全性」点击「仍要打开」并按提示确认；仅在你已核对哈希且信任来源时，才参考 DMG 内附的测试说明处理这一个应用（`xattr -dr com.apple.quarantine /Applications/Trackbox.app`），不要全局关闭 Gatekeeper。
 
-该测试包来自本仓库 v1.0.0 源码，在 Apple Silicon Mac 上完成了编译、打包、签名与 DMG 挂载检查；**尚未完成真机交互回归、Intel 构建或广泛兼容性验证**。包内不含任何曲库数据、Cookie 或 Netease_url 服务。图标渲染已在构建机的 macOS `NSWorkspace` 中核对为原生暖红圆角图标，未再套用旧式白色玻璃底托。版本号改为 1.0.0 是用户的命名决定，不代表已正式发行或已完成上述验证；应用内「关于」显示的版本改为构建时从 `package.json` 注入。源码运行与自行构建见下文。
+该测试包来自本仓库 v1.0.0 的当前源码（2026-12-31 更新），在 Apple Silicon Mac 上完成了编译、打包、签名与 DMG 挂载检查；**尚未完成真机交互回归、Intel 构建或广泛兼容性验证**。包内不含任何曲库数据、Cookie 或 Netease_url 服务。本次更新同步了暖纸配色、支持曲匣入口、关于页作者与致谢信息、VIP 标签对齐和编辑弹窗删除入口等界面改动。图标渲染已在构建机的 macOS `NSWorkspace` 中核对为原生暖红圆角图标，未再套用旧式白色玻璃底托。版本号 1.0.0 是当前对外版本号，不代表已正式发行或已完成上述验证；应用内「关于」显示的版本由构建时从 `package.json` 注入。源码运行与自行构建见下文。
 
 ## 功能总览
 
@@ -55,6 +55,7 @@ shasum -a 256 -c Trackbox_1.0.0_arm64_adhoc_UNNOTARIZED_TEST_ONLY.dmg.sha256
 - **网易云链接导入与播放**：粘贴网易云歌曲或歌单链接，经由你本机运行的 Netease_url 服务解析歌曲、歌词、封面与音频，支持在线播放、下载到本地、拉取歌词与绑定本地音频文件。
 - **CSV 批量导入**：用 [`song-import-template.csv`](song-import-template.csv) 的列格式一次整理多首曲目，再通过「导入歌曲 → CSV 上传」录入。
 - **批量管理**：进入批量模式后可一次为多首歌添加或移除场景与结构标签、设置语言、设置高潮时间、批量下载、导出 CSV / JSON / Excel（.xlsx），以及批量删除（不可撤销）。
+- **关于与支持**：关于页集中展示当前版本、作者与致谢信息；「支持曲匣」提供自愿支持用的支付宝 / 微信收款二维码，不参与核心功能，不需要登录或付费。
 
 ## 真实数据位置与隐私
 
@@ -88,7 +89,7 @@ pnpm install --frozen-lockfile
 # 2. 启动桌面开发模式（Vite + Tauri）
 pnpm tauri dev
 
-# 3. 仅构建前端（tsc -b && vite build，产物在 dist/）
+# 3. 校验图标资源并构建前端（tsc -b && vite build，产物在 dist/）
 pnpm build
 ```
 
@@ -124,8 +125,8 @@ pnpm build
 │   ├── Cargo.toml
 │   ├── Cargo.lock        随仓库提交，锁定 Rust 依赖
 │   └── tauri.conf.json
-├── public/               品牌 Logo 等构建用静态资源
-├── scripts/              可复现的暖纸磁带图标生成脚本
+├── public/               品牌 Logo、作者头像、支持二维码等构建用静态资源
+├── scripts/              暖纸磁带图标生成脚本、现代图标资源校验
 ├── docs/                 开发说明、外部服务安装指南、界面预览图
 ├── song-import-template.csv
 ├── package.json
